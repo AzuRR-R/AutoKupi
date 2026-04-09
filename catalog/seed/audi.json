@@ -1,0 +1,117 @@
+{
+  "make": { "slug": "audi", "name": "Audi" },
+  "groups": [
+    {
+      "slug": "a1",
+      "name": "A1",
+      "sortOrder": 10,
+      "variants": [
+        { "slug": "a1-25-tfsi", "name": "25 TFSI", "sortOrder": 10 },
+        { "slug": "a1-30-tfsi", "name": "30 TFSI", "sortOrder": 20 },
+        { "slug": "a1-35-tfsi", "name": "35 TFSI", "sortOrder": 30 }
+      ]
+    },
+    {
+      "slug": "a3",
+      "name": "A3",
+      "sortOrder": 20,
+      "variants": [
+        { "slug": "a3-25-tfsi", "name": "25 TFSI", "sortOrder": 10 },
+        { "slug": "a3-30-tfsi", "name": "30 TFSI", "sortOrder": 20 },
+        { "slug": "a3-30-tdi", "name": "30 TDI", "sortOrder": 30 },
+        { "slug": "a3-35-tfsi", "name": "35 TFSI", "sortOrder": 40 },
+        { "slug": "a3-35-tdi", "name": "35 TDI", "sortOrder": 50 },
+        { "slug": "a3-40-tfsi", "name": "40 TFSI", "sortOrder": 60 },
+        { "slug": "a3-40-tdi", "name": "40 TDI", "sortOrder": 70 },
+        { "slug": "a3-45-tfsi", "name": "45 TFSI", "sortOrder": 80 },
+        { "slug": "a3-45-tfsie", "name": "45 TFSIe", "sortOrder": 90 },
+        { "slug": "s3", "name": "S3", "sortOrder": 100 },
+        { "slug": "rs3", "name": "RS3", "sortOrder": 110 }
+      ]
+    },
+    {
+      "slug": "a4",
+      "name": "A4",
+      "sortOrder": 30,
+      "variants": [
+        { "slug": "a4-30-tdi", "name": "30 TDI", "sortOrder": 10 },
+        { "slug": "a4-35-tfsi", "name": "35 TFSI", "sortOrder": 20 },
+        { "slug": "a4-35-tdi", "name": "35 TDI", "sortOrder": 30 },
+        { "slug": "a4-40-tfsi", "name": "40 TFSI", "sortOrder": 40 },
+        { "slug": "a4-40-tdi", "name": "40 TDI", "sortOrder": 50 },
+        { "slug": "a4-45-tfsi", "name": "45 TFSI", "sortOrder": 60 },
+        { "slug": "a4-45-tdi", "name": "45 TDI", "sortOrder": 70 },
+        { "slug": "a4-50-tdi", "name": "50 TDI", "sortOrder": 80 },
+        { "slug": "s4", "name": "S4", "sortOrder": 90 },
+        { "slug": "rs4", "name": "RS4", "sortOrder": 100 }
+      ]
+    },
+    {
+      "slug": "a6",
+      "name": "A6",
+      "sortOrder": 40,
+      "variants": [
+        { "slug": "a6-35-tdi", "name": "35 TDI", "sortOrder": 10 },
+        { "slug": "a6-40-tfsi", "name": "40 TFSI", "sortOrder": 20 },
+        { "slug": "a6-40-tdi", "name": "40 TDI", "sortOrder": 30 },
+        { "slug": "a6-45-tfsi", "name": "45 TFSI", "sortOrder": 40 },
+        { "slug": "a6-45-tdi", "name": "45 TDI", "sortOrder": 50 },
+        { "slug": "a6-50-tdi", "name": "50 TDI", "sortOrder": 60 },
+        { "slug": "a6-55-tfsi", "name": "55 TFSI", "sortOrder": 70 },
+        { "slug": "s6", "name": "S6", "sortOrder": 80 },
+        { "slug": "rs6", "name": "RS6", "sortOrder": 90 }
+      ]
+    },
+    {
+      "slug": "a8",
+      "name": "A8",
+      "sortOrder": 50,
+      "variants": [
+        { "slug": "a8-50-tdi", "name": "50 TDI", "sortOrder": 10 },
+        { "slug": "a8-55-tfsi", "name": "55 TFSI", "sortOrder": 20 },
+        { "slug": "a8-60-tfsi", "name": "60 TFSI", "sortOrder": 30 },
+        { "slug": "s8", "name": "S8", "sortOrder": 40 }
+      ]
+    },
+    {
+      "slug": "q3",
+      "name": "Q3",
+      "sortOrder": 60,
+      "variants": [
+        { "slug": "q3-35-tfsi", "name": "35 TFSI", "sortOrder": 10 },
+        { "slug": "q3-35-tdi", "name": "35 TDI", "sortOrder": 20 },
+        { "slug": "q3-40-tfsi", "name": "40 TFSI", "sortOrder": 30 },
+        { "slug": "q3-40-tdi", "name": "40 TDI", "sortOrder": 40 },
+        { "slug": "q3-45-tfsi", "name": "45 TFSI", "sortOrder": 50 },
+        { "slug": "rsq3", "name": "RSQ3", "sortOrder": 60 }
+      ]
+    },
+    {
+      "slug": "q5",
+      "name": "Q5",
+      "sortOrder": 70,
+      "variants": [
+        { "slug": "q5-35-tdi", "name": "35 TDI", "sortOrder": 10 },
+        { "slug": "q5-40-tfsi", "name": "40 TFSI", "sortOrder": 20 },
+        { "slug": "q5-40-tdi", "name": "40 TDI", "sortOrder": 30 },
+        { "slug": "q5-45-tfsi", "name": "45 TFSI", "sortOrder": 40 },
+        { "slug": "q5-45-tdi", "name": "45 TDI", "sortOrder": 50 },
+        { "slug": "q5-50-tdi", "name": "50 TDI", "sortOrder": 60 },
+        { "slug": "q5-55-tfsie", "name": "55 TFSIe", "sortOrder": 70 },
+        { "slug": "sq5", "name": "SQ5", "sortOrder": 80 }
+      ]
+    },
+    {
+      "slug": "q7",
+      "name": "Q7",
+      "sortOrder": 80,
+      "variants": [
+        { "slug": "q7-45-tfsi", "name": "45 TFSI", "sortOrder": 10 },
+        { "slug": "q7-45-tdi", "name": "45 TDI", "sortOrder": 20 },
+        { "slug": "q7-50-tdi", "name": "50 TDI", "sortOrder": 30 },
+        { "slug": "q7-55-tfsi", "name": "55 TFSI", "sortOrder": 40 },
+        { "slug": "sq7", "name": "SQ7", "sortOrder": 50 }
+      ]
+    }
+  ]
+}

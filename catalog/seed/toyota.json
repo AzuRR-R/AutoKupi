@@ -1,0 +1,76 @@
+{
+  "make": { "slug": "toyota", "name": "Toyota" },
+  "groups": [
+    {
+      "slug": "yaris",
+      "name": "Yaris",
+      "sortOrder": 10,
+      "variants": [
+        { "slug": "yaris-1-0-vvt-i", "name": "1.0 VVT-i", "sortOrder": 10 },
+        { "slug": "yaris-1-5-hybrid", "name": "1.5 Hybrid", "sortOrder": 20 },
+        { "slug": "yaris-1-5-vvt-i", "name": "1.5 VVT-i", "sortOrder": 30 },
+        { "slug": "yaris-gr", "name": "GR Yaris", "sortOrder": 40 }
+      ]
+    },
+    {
+      "slug": "corolla",
+      "name": "Corolla",
+      "sortOrder": 20,
+      "variants": [
+        { "slug": "corolla-1-2-turbo", "name": "1.2 Turbo", "sortOrder": 10 },
+        { "slug": "corolla-1-8-hybrid", "name": "1.8 Hybrid", "sortOrder": 20 },
+        { "slug": "corolla-2-0-hybrid", "name": "2.0 Hybrid", "sortOrder": 30 },
+        { "slug": "corolla-gr-sport", "name": "GR Sport", "sortOrder": 40 }
+      ]
+    },
+    {
+      "slug": "camry",
+      "name": "Camry",
+      "sortOrder": 30,
+      "variants": [
+        { "slug": "camry-2-5-hybrid", "name": "2.5 Hybrid", "sortOrder": 10 },
+        { "slug": "camry-2-5-vvt-i", "name": "2.5 VVT-i", "sortOrder": 20 }
+      ]
+    },
+    {
+      "slug": "rav4",
+      "name": "RAV4",
+      "sortOrder": 40,
+      "variants": [
+        { "slug": "rav4-2-0-vvt-i", "name": "2.0 VVT-i", "sortOrder": 10 },
+        { "slug": "rav4-2-5-hybrid", "name": "2.5 Hybrid", "sortOrder": 20 },
+        { "slug": "rav4-2-5-phev", "name": "2.5 PHEV", "sortOrder": 30 },
+        { "slug": "rav4-2-0-d-4d", "name": "2.0 D-4D", "sortOrder": 40 }
+      ]
+    },
+    {
+      "slug": "c-hr",
+      "name": "C-HR",
+      "sortOrder": 50,
+      "variants": [
+        { "slug": "c-hr-1-2-turbo", "name": "1.2 Turbo", "sortOrder": 10 },
+        { "slug": "c-hr-1-8-hybrid", "name": "1.8 Hybrid", "sortOrder": 20 },
+        { "slug": "c-hr-2-0-hybrid", "name": "2.0 Hybrid", "sortOrder": 30 }
+      ]
+    },
+    {
+      "slug": "land-cruiser",
+      "name": "Land Cruiser",
+      "sortOrder": 60,
+      "variants": [
+        { "slug": "lc-2-8-d-4d", "name": "2.8 D-4D", "sortOrder": 10 },
+        { "slug": "lc-3-0-d-4d", "name": "3.0 D-4D", "sortOrder": 20 },
+        { "slug": "lc-4-0-v8", "name": "4.0 V8", "sortOrder": 30 }
+      ]
+    },
+    {
+      "slug": "hilux",
+      "name": "Hilux",
+      "sortOrder": 70,
+      "variants": [
+        { "slug": "hilux-2-4-d-4d", "name": "2.4 D-4D", "sortOrder": 10 },
+        { "slug": "hilux-2-8-d-4d", "name": "2.8 D-4D", "sortOrder": 20 }
+      ]
+    }
+  ]
+}

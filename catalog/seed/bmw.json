@@ -1,0 +1,162 @@
+{
+  "make": { "slug": "bmw", "name": "BMW" },
+  "groups": [
+    {
+      "slug": "1-series",
+      "name": "1 Series",
+      "sortOrder": 10,
+      "variants": [
+        { "slug": "116d", "name": "116d", "sortOrder": 10 },
+        { "slug": "116i", "name": "116i", "sortOrder": 20 },
+        { "slug": "118d", "name": "118d", "sortOrder": 30 },
+        { "slug": "118i", "name": "118i", "sortOrder": 40 },
+        { "slug": "120d", "name": "120d", "sortOrder": 50 },
+        { "slug": "120i", "name": "120i", "sortOrder": 60 },
+        { "slug": "125i", "name": "125i", "sortOrder": 70 },
+        { "slug": "128ti", "name": "128ti", "sortOrder": 80 },
+        { "slug": "m135i", "name": "M135i xDrive", "sortOrder": 90 }
+      ]
+    },
+    {
+      "slug": "2-series",
+      "name": "2 Series",
+      "sortOrder": 20,
+      "variants": [
+        { "slug": "218d", "name": "218d", "sortOrder": 10 },
+        { "slug": "218i", "name": "218i", "sortOrder": 20 },
+        { "slug": "220d", "name": "220d", "sortOrder": 30 },
+        { "slug": "220i", "name": "220i", "sortOrder": 40 },
+        { "slug": "225e", "name": "225e", "sortOrder": 50 },
+        { "slug": "230i", "name": "230i", "sortOrder": 60 },
+        { "slug": "m240i", "name": "M240i xDrive", "sortOrder": 70 }
+      ]
+    },
+    {
+      "slug": "3-series",
+      "name": "3 Series",
+      "sortOrder": 30,
+      "variants": [
+        { "slug": "316d", "name": "316d", "sortOrder": 10 },
+        { "slug": "316i", "name": "316i", "sortOrder": 20 },
+        { "slug": "318d", "name": "318d", "sortOrder": 30 },
+        { "slug": "318i", "name": "318i", "sortOrder": 40 },
+        { "slug": "320d", "name": "320d", "sortOrder": 50 },
+        { "slug": "320i", "name": "320i", "sortOrder": 60 },
+        { "slug": "325d", "name": "325d", "sortOrder": 70 },
+        { "slug": "325i", "name": "325i", "sortOrder": 80 },
+        { "slug": "328i", "name": "328i", "sortOrder": 90 },
+        { "slug": "330d", "name": "330d", "sortOrder": 100 },
+        { "slug": "330e", "name": "330e", "sortOrder": 110 },
+        { "slug": "330i", "name": "330i", "sortOrder": 120 },
+        { "slug": "335d", "name": "335d", "sortOrder": 130 },
+        { "slug": "335i", "name": "335i", "sortOrder": 140 },
+        { "slug": "340i", "name": "340i", "sortOrder": 150 },
+        { "slug": "m340d", "name": "M340d xDrive", "sortOrder": 160 },
+        { "slug": "m340i", "name": "M340i xDrive", "sortOrder": 170 },
+        { "slug": "m3", "name": "M3", "sortOrder": 180 }
+      ]
+    },
+    {
+      "slug": "4-series",
+      "name": "4 Series",
+      "sortOrder": 40,
+      "variants": [
+        { "slug": "418d", "name": "418d", "sortOrder": 10 },
+        { "slug": "418i", "name": "418i", "sortOrder": 20 },
+        { "slug": "420d", "name": "420d", "sortOrder": 30 },
+        { "slug": "420i", "name": "420i", "sortOrder": 40 },
+        { "slug": "430d", "name": "430d", "sortOrder": 50 },
+        { "slug": "430i", "name": "430i", "sortOrder": 60 },
+        { "slug": "440i", "name": "440i", "sortOrder": 70 },
+        { "slug": "m440i", "name": "M440i xDrive", "sortOrder": 80 },
+        { "slug": "m4", "name": "M4", "sortOrder": 90 }
+      ]
+    },
+    {
+      "slug": "5-series",
+      "name": "5 Series",
+      "sortOrder": 50,
+      "variants": [
+        { "slug": "518d", "name": "518d", "sortOrder": 10 },
+        { "slug": "520d", "name": "520d", "sortOrder": 20 },
+        { "slug": "520i", "name": "520i", "sortOrder": 30 },
+        { "slug": "523i", "name": "523i", "sortOrder": 40 },
+        { "slug": "525d", "name": "525d", "sortOrder": 50 },
+        { "slug": "525i", "name": "525i", "sortOrder": 60 },
+        { "slug": "528i", "name": "528i", "sortOrder": 70 },
+        { "slug": "530d", "name": "530d", "sortOrder": 80 },
+        { "slug": "530e", "name": "530e", "sortOrder": 90 },
+        { "slug": "530i", "name": "530i", "sortOrder": 100 },
+        { "slug": "535d", "name": "535d", "sortOrder": 110 },
+        { "slug": "535i", "name": "535i", "sortOrder": 120 },
+        { "slug": "540d", "name": "540d xDrive", "sortOrder": 130 },
+        { "slug": "540i", "name": "540i xDrive", "sortOrder": 140 },
+        { "slug": "545e", "name": "545e xDrive", "sortOrder": 150 },
+        { "slug": "550i", "name": "550i xDrive", "sortOrder": 160 },
+        { "slug": "m550d", "name": "M550d xDrive", "sortOrder": 170 },
+        { "slug": "m550i", "name": "M550i xDrive", "sortOrder": 180 },
+        { "slug": "m5", "name": "M5", "sortOrder": 190 }
+      ]
+    },
+    {
+      "slug": "7-series",
+      "name": "7 Series",
+      "sortOrder": 70,
+      "variants": [
+        { "slug": "730d", "name": "730d", "sortOrder": 10 },
+        { "slug": "730i", "name": "730i", "sortOrder": 20 },
+        { "slug": "740d", "name": "740d xDrive", "sortOrder": 30 },
+        { "slug": "740i", "name": "740i", "sortOrder": 40 },
+        { "slug": "745e", "name": "745e xDrive", "sortOrder": 50 },
+        { "slug": "750i", "name": "750i xDrive", "sortOrder": 60 },
+        { "slug": "760i", "name": "760i xDrive", "sortOrder": 70 },
+        { "slug": "m760i", "name": "M760i xDrive", "sortOrder": 80 }
+      ]
+    },
+    {
+      "slug": "x1",
+      "name": "X1",
+      "sortOrder": 110,
+      "variants": [
+        { "slug": "x1-sdrive18d", "name": "sDrive18d", "sortOrder": 10 },
+        { "slug": "x1-sdrive18i", "name": "sDrive18i", "sortOrder": 20 },
+        { "slug": "x1-xdrive20d", "name": "xDrive20d", "sortOrder": 30 },
+        { "slug": "x1-xdrive20i", "name": "xDrive20i", "sortOrder": 40 },
+        { "slug": "x1-xdrive25e", "name": "xDrive25e", "sortOrder": 50 },
+        { "slug": "x1-xdrive28i", "name": "xDrive28i", "sortOrder": 60 }
+      ]
+    },
+    {
+      "slug": "x3",
+      "name": "X3",
+      "sortOrder": 130,
+      "variants": [
+        { "slug": "x3-sdrive18d", "name": "sDrive18d", "sortOrder": 10 },
+        { "slug": "x3-xdrive20d", "name": "xDrive20d", "sortOrder": 20 },
+        { "slug": "x3-xdrive20i", "name": "xDrive20i", "sortOrder": 30 },
+        { "slug": "x3-xdrive30d", "name": "xDrive30d", "sortOrder": 40 },
+        { "slug": "x3-xdrive30e", "name": "xDrive30e", "sortOrder": 50 },
+        { "slug": "x3-xdrive30i", "name": "xDrive30i", "sortOrder": 60 },
+        { "slug": "x3-m40d", "name": "M40d", "sortOrder": 70 },
+        { "slug": "x3-m40i", "name": "M40i", "sortOrder": 80 },
+        { "slug": "x3-m", "name": "X3 M", "sortOrder": 90 }
+      ]
+    },
+    {
+      "slug": "x5",
+      "name": "X5",
+      "sortOrder": 150,
+      "variants": [
+        { "slug": "x5-xdrive25d", "name": "xDrive25d", "sortOrder": 10 },
+        { "slug": "x5-xdrive30d", "name": "xDrive30d", "sortOrder": 20 },
+        { "slug": "x5-xdrive40d", "name": "xDrive40d", "sortOrder": 30 },
+        { "slug": "x5-xdrive40i", "name": "xDrive40i", "sortOrder": 40 },
+        { "slug": "x5-xdrive45e", "name": "xDrive45e", "sortOrder": 50 },
+        { "slug": "x5-xdrive50i", "name": "xDrive50i", "sortOrder": 60 },
+        { "slug": "x5-m50d", "name": "M50d", "sortOrder": 70 },
+        { "slug": "x5-m50i", "name": "M50i", "sortOrder": 80 },
+        { "slug": "x5-m", "name": "X5 M", "sortOrder": 90 }
+      ]
+    }
+  ]
+}

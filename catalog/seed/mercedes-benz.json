@@ -1,0 +1,128 @@
+{
+  "make": { "slug": "mercedes-benz", "name": "Mercedes-Benz" },
+  "groups": [
+    {
+      "slug": "a-class",
+      "name": "A-Class",
+      "sortOrder": 10,
+      "variants": [
+        { "slug": "a160", "name": "A 160", "sortOrder": 10 },
+        { "slug": "a180", "name": "A 180", "sortOrder": 20 },
+        { "slug": "a180d", "name": "A 180 d", "sortOrder": 30 },
+        { "slug": "a200", "name": "A 200", "sortOrder": 40 },
+        { "slug": "a200d", "name": "A 200 d", "sortOrder": 50 },
+        { "slug": "a220", "name": "A 220", "sortOrder": 60 },
+        { "slug": "a220d", "name": "A 220 d", "sortOrder": 70 },
+        { "slug": "a250", "name": "A 250", "sortOrder": 80 },
+        { "slug": "a250e", "name": "A 250 e", "sortOrder": 90 },
+        { "slug": "a45-amg", "name": "A 45 AMG", "sortOrder": 100 }
+      ]
+    },
+    {
+      "slug": "b-class",
+      "name": "B-Class",
+      "sortOrder": 20,
+      "variants": [
+        { "slug": "b160", "name": "B 160", "sortOrder": 10 },
+        { "slug": "b180", "name": "B 180", "sortOrder": 20 },
+        { "slug": "b180d", "name": "B 180 d", "sortOrder": 30 },
+        { "slug": "b200", "name": "B 200", "sortOrder": 40 },
+        { "slug": "b200d", "name": "B 200 d", "sortOrder": 50 },
+        { "slug": "b220d", "name": "B 220 d", "sortOrder": 60 },
+        { "slug": "b250e", "name": "B 250 e", "sortOrder": 70 }
+      ]
+    },
+    {
+      "slug": "c-class",
+      "name": "C-Class",
+      "sortOrder": 30,
+      "variants": [
+        { "slug": "c180", "name": "C 180", "sortOrder": 10 },
+        { "slug": "c200", "name": "C 200", "sortOrder": 20 },
+        { "slug": "c200d", "name": "C 200 d", "sortOrder": 30 },
+        { "slug": "c220d", "name": "C 220 d", "sortOrder": 40 },
+        { "slug": "c300", "name": "C 300", "sortOrder": 50 },
+        { "slug": "c300d", "name": "C 300 d", "sortOrder": 60 },
+        { "slug": "c300e", "name": "C 300 e", "sortOrder": 70 },
+        { "slug": "c350e", "name": "C 350 e", "sortOrder": 80 },
+        { "slug": "c400", "name": "C 400", "sortOrder": 90 },
+        { "slug": "c43-amg", "name": "C 43 AMG", "sortOrder": 100 },
+        { "slug": "c63-amg", "name": "C 63 AMG", "sortOrder": 110 }
+      ]
+    },
+    {
+      "slug": "e-class",
+      "name": "E-Class",
+      "sortOrder": 40,
+      "variants": [
+        { "slug": "e200", "name": "E 200", "sortOrder": 10 },
+        { "slug": "e200d", "name": "E 200 d", "sortOrder": 20 },
+        { "slug": "e220d", "name": "E 220 d", "sortOrder": 30 },
+        { "slug": "e300", "name": "E 300", "sortOrder": 40 },
+        { "slug": "e300d", "name": "E 300 d", "sortOrder": 50 },
+        { "slug": "e300e", "name": "E 300 e", "sortOrder": 60 },
+        { "slug": "e350", "name": "E 350", "sortOrder": 70 },
+        { "slug": "e350d", "name": "E 350 d", "sortOrder": 80 },
+        { "slug": "e400", "name": "E 400", "sortOrder": 90 },
+        { "slug": "e450", "name": "E 450", "sortOrder": 100 },
+        { "slug": "e53-amg", "name": "E 53 AMG", "sortOrder": 110 },
+        { "slug": "e63-amg", "name": "E 63 AMG", "sortOrder": 120 }
+      ]
+    },
+    {
+      "slug": "s-class",
+      "name": "S-Class",
+      "sortOrder": 50,
+      "variants": [
+        { "slug": "s350d", "name": "S 350 d", "sortOrder": 10 },
+        { "slug": "s400d", "name": "S 400 d", "sortOrder": 20 },
+        { "slug": "s450", "name": "S 450", "sortOrder": 30 },
+        { "slug": "s500", "name": "S 500", "sortOrder": 40 },
+        { "slug": "s580", "name": "S 580", "sortOrder": 50 },
+        { "slug": "s63-amg", "name": "S 63 AMG", "sortOrder": 60 }
+      ]
+    },
+    {
+      "slug": "glc",
+      "name": "GLC",
+      "sortOrder": 60,
+      "variants": [
+        { "slug": "glc200", "name": "GLC 200", "sortOrder": 10 },
+        { "slug": "glc200d", "name": "GLC 200 d", "sortOrder": 20 },
+        { "slug": "glc220d", "name": "GLC 220 d", "sortOrder": 30 },
+        { "slug": "glc300", "name": "GLC 300", "sortOrder": 40 },
+        { "slug": "glc300d", "name": "GLC 300 d", "sortOrder": 50 },
+        { "slug": "glc300e", "name": "GLC 300 e", "sortOrder": 60 },
+        { "slug": "glc43-amg", "name": "GLC 43 AMG", "sortOrder": 70 },
+        { "slug": "glc63-amg", "name": "GLC 63 AMG", "sortOrder": 80 }
+      ]
+    },
+    {
+      "slug": "gle",
+      "name": "GLE",
+      "sortOrder": 70,
+      "variants": [
+        { "slug": "gle300d", "name": "GLE 300 d", "sortOrder": 10 },
+        { "slug": "gle350d", "name": "GLE 350 d", "sortOrder": 20 },
+        { "slug": "gle400d", "name": "GLE 400 d", "sortOrder": 30 },
+        { "slug": "gle450", "name": "GLE 450", "sortOrder": 40 },
+        { "slug": "gle53-amg", "name": "GLE 53 AMG", "sortOrder": 50 },
+        { "slug": "gle63-amg", "name": "GLE 63 AMG", "sortOrder": 60 }
+      ]
+    },
+    {
+      "slug": "cla",
+      "name": "CLA",
+      "sortOrder": 80,
+      "variants": [
+        { "slug": "cla180", "name": "CLA 180", "sortOrder": 10 },
+        { "slug": "cla200", "name": "CLA 200", "sortOrder": 20 },
+        { "slug": "cla200d", "name": "CLA 200 d", "sortOrder": 30 },
+        { "slug": "cla220", "name": "CLA 220", "sortOrder": 40 },
+        { "slug": "cla220d", "name": "CLA 220 d", "sortOrder": 50 },
+        { "slug": "cla250", "name": "CLA 250", "sortOrder": 60 },
+        { "slug": "cla45-amg", "name": "CLA 45 AMG", "sortOrder": 70 }
+      ]
+    }
+  ]
+}

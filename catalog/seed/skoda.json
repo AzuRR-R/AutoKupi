@@ -1,0 +1,81 @@
+{
+  "make": { "slug": "skoda", "name": "Škoda" },
+  "groups": [
+    {
+      "slug": "fabia",
+      "name": "Fabia",
+      "sortOrder": 10,
+      "variants": [
+        { "slug": "fabia-1-0-mpi-65", "name": "1.0 MPI 65", "sortOrder": 10 },
+        { "slug": "fabia-1-0-tsi-95", "name": "1.0 TSI 95", "sortOrder": 20 },
+        { "slug": "fabia-1-0-tsi-110", "name": "1.0 TSI 110", "sortOrder": 30 },
+        { "slug": "fabia-1-4-tdi-80", "name": "1.4 TDI 80", "sortOrder": 40 }
+      ]
+    },
+    {
+      "slug": "scala",
+      "name": "Scala",
+      "sortOrder": 20,
+      "variants": [
+        { "slug": "scala-1-0-tsi-95", "name": "1.0 TSI 95", "sortOrder": 10 },
+        { "slug": "scala-1-0-tsi-115", "name": "1.0 TSI 115", "sortOrder": 20 },
+        { "slug": "scala-1-5-tsi-150", "name": "1.5 TSI 150", "sortOrder": 30 },
+        { "slug": "scala-1-6-tdi-115", "name": "1.6 TDI 115", "sortOrder": 40 }
+      ]
+    },
+    {
+      "slug": "octavia",
+      "name": "Octavia",
+      "sortOrder": 30,
+      "variants": [
+        { "slug": "octavia-1-0-tsi-110", "name": "1.0 TSI 110", "sortOrder": 10 },
+        { "slug": "octavia-1-5-tsi-150", "name": "1.5 TSI 150", "sortOrder": 20 },
+        { "slug": "octavia-1-5-tsi-etec-150", "name": "1.5 TSI e-TEC 150", "sortOrder": 30 },
+        { "slug": "octavia-2-0-tsi-190", "name": "2.0 TSI 190", "sortOrder": 40 },
+        { "slug": "octavia-2-0-tsi-245", "name": "2.0 TSI 245 RS", "sortOrder": 50 },
+        { "slug": "octavia-1-6-tdi-115", "name": "1.6 TDI 115", "sortOrder": 60 },
+        { "slug": "octavia-2-0-tdi-115", "name": "2.0 TDI 115", "sortOrder": 70 },
+        { "slug": "octavia-2-0-tdi-150", "name": "2.0 TDI 150", "sortOrder": 80 },
+        { "slug": "octavia-2-0-tdi-200", "name": "2.0 TDI 200", "sortOrder": 90 },
+        { "slug": "octavia-ive", "name": "iV (PHEV)", "sortOrder": 100 }
+      ]
+    },
+    {
+      "slug": "superb",
+      "name": "Superb",
+      "sortOrder": 40,
+      "variants": [
+        { "slug": "superb-1-5-tsi-150", "name": "1.5 TSI 150", "sortOrder": 10 },
+        { "slug": "superb-2-0-tsi-190", "name": "2.0 TSI 190", "sortOrder": 20 },
+        { "slug": "superb-2-0-tsi-272", "name": "2.0 TSI 272", "sortOrder": 30 },
+        { "slug": "superb-2-0-tdi-150", "name": "2.0 TDI 150", "sortOrder": 40 },
+        { "slug": "superb-2-0-tdi-190", "name": "2.0 TDI 190", "sortOrder": 50 },
+        { "slug": "superb-ive", "name": "iV (PHEV)", "sortOrder": 60 }
+      ]
+    },
+    {
+      "slug": "karoq",
+      "name": "Karoq",
+      "sortOrder": 50,
+      "variants": [
+        { "slug": "karoq-1-0-tsi-115", "name": "1.0 TSI 115", "sortOrder": 10 },
+        { "slug": "karoq-1-5-tsi-150", "name": "1.5 TSI 150", "sortOrder": 20 },
+        { "slug": "karoq-2-0-tsi-190", "name": "2.0 TSI 190", "sortOrder": 30 },
+        { "slug": "karoq-1-6-tdi-115", "name": "1.6 TDI 115", "sortOrder": 40 },
+        { "slug": "karoq-2-0-tdi-150", "name": "2.0 TDI 150", "sortOrder": 50 }
+      ]
+    },
+    {
+      "slug": "kodiaq",
+      "name": "Kodiaq",
+      "sortOrder": 60,
+      "variants": [
+        { "slug": "kodiaq-1-5-tsi-150", "name": "1.5 TSI 150", "sortOrder": 10 },
+        { "slug": "kodiaq-2-0-tsi-190", "name": "2.0 TSI 190", "sortOrder": 20 },
+        { "slug": "kodiaq-2-0-tsi-245", "name": "2.0 TSI 245 RS", "sortOrder": 30 },
+        { "slug": "kodiaq-2-0-tdi-150", "name": "2.0 TDI 150", "sortOrder": 40 },
+        { "slug": "kodiaq-2-0-tdi-200", "name": "2.0 TDI 200", "sortOrder": 50 }
+      ]
+    }
+  ]
+}

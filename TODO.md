@@ -1,0 +1,6 @@
+- [ ] Verify `.gitignore` includes `.env.local`, `node_modules`, `.next`
+- [ ] Update `app/layout.tsx` metadataBase to placeholder production domain and add note
+- [ ] Run `git status` to verify repository initialization state
+- [ ] List unique env vars used by project for Vercel setup
+- [ ] Run `npm run build` and capture any deployment blockers
+- [ ] Provide GitHub push commands and deployment report
