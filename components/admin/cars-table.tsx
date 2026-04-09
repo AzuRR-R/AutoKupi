@@ -14,6 +14,7 @@ export function CarsTable({ cars }: CarsTableProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'price-high' | 'price-low'>('newest');
+  type SortOption = 'newest' | 'oldest' | 'price-high' | 'price-low';
 
   // Filter and sort cars
   const filteredCars = useMemo(() => {
@@ -95,7 +96,7 @@ export function CarsTable({ cars }: CarsTableProps) {
         {/* Sort */}
         <select
           value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as any)}
+          onChange={(e) => setSortBy(e.target.value as SortOption)}
           className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
         >
           <option value="newest">Najnovije</option>

@@ -12,7 +12,7 @@ export type PublishLogInsert = {
   stage: PublishLogStage;
   ok: boolean;
   message: string;
-  raw?: any;
+  raw?: unknown;
 };
 
 /**

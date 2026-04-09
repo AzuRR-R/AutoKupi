@@ -5,6 +5,7 @@ import { getHeaderProfile } from '@/lib/db/header-profile';
 import { CarCard } from '@/components/marketplace/car-card';
 import { createClient } from '@/lib/supabase/server';
 import { getFavoritedCars, getFavoriteIds } from '@/app/actions/favorites';
+import type { CarWithImages } from '@/types/car';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +21,7 @@ export default async function MyFavoritesPage() {
   }
 
   const [cars, favoriteIds] = await Promise.all([getFavoritedCars(), getFavoriteIds()]);
+  const typedCars = cars as CarWithImages[];
   const favoriteIdsSet = new Set(favoriteIds);
 
   return (
@@ -49,7 +51,7 @@ export default async function MyFavoritesPage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 animate-in fade-in duration-300">
-            {cars.map((car: any) => (
+            {typedCars.map((car) => (
               <CarCard
                 key={car.id}
                 car={car}

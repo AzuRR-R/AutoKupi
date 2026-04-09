@@ -6,7 +6,7 @@ import { adminCreateCar, adminUpdateCar, adminDeleteCar, adminAddCarImage, admin
 import { uploadCarImage, deleteCarImage as deleteStorageImage, deleteAllCarImages } from '@/lib/storage/images';
 import { carFormSchema, generateSlug } from '@/lib/validations/car';
 import { getUser } from '@/lib/auth/helpers';
-import type { CarFormData } from '@/types/car';
+import type { CarFormData, CarStatus } from '@/types/car';
 
 /**
  * Create a new car listing
@@ -231,7 +231,7 @@ export async function updateCarStatusAction(carId: string, status: string) {
       return { success: false, error: 'Unauthorized' };
     }
 
-    const car = await adminUpdateCar(carId, { status: status as any });
+    const car = await adminUpdateCar(carId, { status: status as CarStatus });
 
     if (!car) {
       return { success: false, error: 'Failed to update status' };

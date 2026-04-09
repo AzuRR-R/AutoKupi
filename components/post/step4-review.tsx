@@ -133,7 +133,7 @@ export function Step4Review({ data, onPublish, onBack, isPublishing }: Step4Prop
           <li>• Provjerite tačnost svih informacija</li>
           <li>• Uvjerite se da su fotografije jasne i prikazuju vozilo pravilno</li>
           <li>• Vaši kontakt podaci bit će vidljivi potencijalnim kupcima</li>
-          <li>• Oglas možete urediti ili obrisati u bilo kom trenutku iz "Moji oglasi"</li>
+          <li>• Oglas možete urediti ili obrisati u bilo kom trenutku iz &quot;Moji oglasi&quot;</li>
         </ul>
       </div>
 

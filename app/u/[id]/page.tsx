@@ -83,7 +83,7 @@ export default async function SellerPublicPage({ params }: Props) {
 
         <section className="space-y-4">
           <h2 className="text-xl font-semibold text-gray-900">Aktivni oglasi</h2>
-          <SellerListingsGrid listings={normalizedListings as any} />
+          <SellerListingsGrid listings={normalizedListings} />
         </section>
       </main>
     </div>

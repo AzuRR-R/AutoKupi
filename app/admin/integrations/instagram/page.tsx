@@ -188,7 +188,7 @@ export default async function InstagramIntegrationPage({ searchParams }: Props) 
                 META_APP_ID, META_APP_SECRET, META_REDIRECT_URI
               </code>
             </li>
-            <li>Kliknite "Poveži Instagram" i odobrite tražene dozvole</li>
+            <li>Kliknite &quot;Poveži Instagram&quot; i odobrite tražene dozvole</li>
           </ol>
         </CardContent>
       </Card>

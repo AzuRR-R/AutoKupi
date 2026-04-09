@@ -1,6 +1,8 @@
-- [ ] Verify `.gitignore` includes `.env.local`, `node_modules`, `.next`
-- [ ] Update `app/layout.tsx` metadataBase to placeholder production domain and add note
-- [ ] Run `git status` to verify repository initialization state
-- [ ] List unique env vars used by project for Vercel setup
-- [ ] Run `npm run build` and capture any deployment blockers
-- [ ] Provide GitHub push commands and deployment report
+- [x] Verify `.gitignore` includes `.env.local`, `node_modules`, `.next`
+- [x] Update `app/layout.tsx` metadataBase to placeholder production domain and add note
+- [x] Run `git status` to verify repository initialization state
+- [x] List unique env vars used by project for Vercel setup
+- [x] Run `npm run build` and capture any deployment blockers
+- [x] Provide GitHub push commands and deployment report
+- [ ] Fix blocking build errors in targeted files only
+- [ ] Re-run `npm run build` and iterate until green

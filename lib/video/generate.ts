@@ -47,7 +47,9 @@ export async function generateCarVideo(car: CarWithImages): Promise<VideoGenerat
 /**
  * Download images from URLs to local temp directory
  */
-async function downloadImages(images: any[], tempDir: string): Promise<string[]> {
+type VideoImage = { public_url: string };
+
+async function downloadImages(images: VideoImage[], tempDir: string): Promise<string[]> {
   const imagePaths: string[] = [];
 
   for (let i = 0; i < images.length; i++) {
