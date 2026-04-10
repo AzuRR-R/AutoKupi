@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   description: 'Kupite ili prodajte auto u BiH.',
   // TODO: replace with your real production domain before/after Vercel go-live.
-  metadataBase: new URL('https://your-domain.com'),
+  metadataBase: new URL('https://autokupi.com'),
 };
 
 export default function RootLayout({
