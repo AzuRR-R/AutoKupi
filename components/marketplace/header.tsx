@@ -13,17 +13,21 @@ import { GlobalMessageToasts } from '@/components/messages/global-message-toasts
 import { Avatar } from '@/components/ui/avatar';
 
 type MarketplaceHeaderProps = {
+  initialIsAuthenticated?: boolean;
+  initialUserId?: string | null;
   initialAvatarUrl?: string | null;
   initialFullName?: string | null;
 };
 
 export function MarketplaceHeader({
+  initialIsAuthenticated = false,
+  initialUserId = null,
   initialAvatarUrl = null,
   initialFullName = null,
 }: MarketplaceHeaderProps) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(initialIsAuthenticated ?? false);
+  const [currentUserId, setCurrentUserId] = useState<string | null>(initialUserId ?? null);
+  const [loading, setLoading] = useState(!initialIsAuthenticated && !initialUserId);
   const [hasUnread, setHasUnread] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(initialAvatarUrl);
   const [fullName, setFullName] = useState<string | null>(initialFullName);
@@ -60,10 +64,8 @@ export function MarketplaceHeader({
       }
     };
 
-    const syncAuthState = async (session: Session | null) => {
+    const syncAuthStateByUserId = async (nextUserId: string | null) => {
       if (!isMounted) return;
-
-      const nextUserId = session?.user?.id ?? null;
       setIsAuthenticated(Boolean(nextUserId));
       setCurrentUserId(nextUserId);
       currentUserIdRef.current = nextUserId;
@@ -114,13 +116,12 @@ export function MarketplaceHeader({
 
       hasUnreadMessages().then((value) => {
         if (isMounted) setHasUnread(value);
-      }).catch(() => {});
-      touchLastSeen().catch(() => {});
+      }).catch((err) => { console.error("[HEADER] getSession failed:", err); });
+      touchLastSeen().catch((err) => { console.error("[HEADER] getSession failed:", err); });
     };
 
-    supabase.auth.getSession()
-      .then(({ data }) => syncAuthState(data.session))
-      .catch(() => {})
+    syncAuthStateByUserId(initialUserId ?? null)
+      .catch((err) => { console.error('[HEADER] initial auth sync failed:', err); })
       .finally(() => {
         clearTimeout(fallbackTimeout);
         if (isMounted) {
@@ -128,7 +129,7 @@ export function MarketplaceHeader({
         }
       });
 
-    // Listen for auth changes (INITIAL_SESSION + subsequent changes)
+    // Listen for auth changes after initial server-provided state
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session) => {
       try {
         if (event === 'SIGNED_OUT') {
@@ -140,7 +141,7 @@ export function MarketplaceHeader({
 
           const { data } = await supabase.auth.getSession();
           if (data.session) {
-            await syncAuthState(data.session);
+            await syncAuthStateByUserId(data.session.user.id);
             return;
           }
 
@@ -148,8 +149,8 @@ export function MarketplaceHeader({
           return;
         }
 
-        if (session) {
-          await syncAuthState(session);
+        if (session?.user?.id) {
+          await syncAuthStateByUserId(session.user.id);
           return;
         }
 
@@ -233,13 +234,8 @@ export function MarketplaceHeader({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="relative z-10 flex items-center justify-between h-16 gap-4">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-            <div className="w-8 h-8 bg-gradient-to-br from-teal-600 to-cyan-600 rounded-lg flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <div className="text-xl font-bold text-gray-900">AutoPost</div>
+          <Link href="/" className="flex items-center flex-shrink-0">
+            <div className="text-2xl font-extrabold text-gray-900">AutoKupi</div>
           </Link>
 
           {/* Search Bar - Desktop */}
@@ -290,11 +286,13 @@ export function MarketplaceHeader({
                 />
               </Link>
             )}
-            <AuthButtons
-              isAuthenticated={isAuthenticated}
-              loading={loading}
-              onLogout={handleLogout}
-            />
+            <div className="relative z-[70] pointer-events-auto">
+              <AuthButtons
+                isAuthenticated={isAuthenticated}
+                loading={loading}
+                onLogout={handleLogout}
+              />
+            </div>
 
             <button
               ref={mobileMenuButtonRef}
@@ -326,7 +324,7 @@ export function MarketplaceHeader({
           <div
             id="mobile-marketplace-menu"
             ref={mobileMenuRef}
-            className="md:hidden absolute left-0 right-0 top-16 z-40 border-t border-gray-200 bg-white shadow-lg"
+            className="md:hidden absolute left-0 right-0 top-16 z-30 border-t border-gray-200 bg-white shadow-lg"
           >
             <nav className="flex flex-col py-1">
               <Link href={postAdHref} className={getMobileItemClassName('/post')} onClick={closeMobileMenu}>

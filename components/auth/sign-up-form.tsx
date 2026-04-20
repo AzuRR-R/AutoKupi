@@ -47,10 +47,19 @@ export function SignUpForm({ redirect }: SignUpFormProps) {
       });
 
       if (signUpError) {
-        if (signUpError.message.includes('already registered')) {
+        console.log('SignUp error:', signUpError.message, signUpError.status);
+        const msg = signUpError.message.toLowerCase();
+        if (
+          msg.includes('already registered') ||
+          msg.includes('already exists') ||
+          msg.includes('user already') ||
+          msg.includes('email address is already') ||
+          signUpError.status === 422 ||
+          signUpError.status === 400
+        ) {
           setError('Ovaj email je već registrovan. Pokušajte se prijaviti.');
         } else {
-          setError(signUpError.message);
+          setError(signUpError.message || 'Greška pri registraciji.');
         }
         return;
       }

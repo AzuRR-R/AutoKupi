@@ -32,7 +32,7 @@ type Props = {
 };
 
 export default async function HomePage({ searchParams }: Props) {
-  const { initialAvatarUrl, initialFullName } = await getHeaderProfile();
+  const { initialIsAuthenticated, initialUserId, initialAvatarUrl, initialFullName } = await getHeaderProfile();
   const awaitedSearchParams = await searchParams;
   
   // Parse filters from URL
@@ -57,7 +57,12 @@ export default async function HomePage({ searchParams }: Props) {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <MarketplaceHeader initialAvatarUrl={initialAvatarUrl} initialFullName={initialFullName} />
+      <MarketplaceHeader
+        initialIsAuthenticated={initialIsAuthenticated}
+        initialUserId={initialUserId}
+        initialAvatarUrl={initialAvatarUrl}
+        initialFullName={initialFullName}
+      />
 
       {/* Category Filters */}
       <CategoryFilters />

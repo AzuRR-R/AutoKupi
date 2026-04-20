@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default async function ConversationPage({ params }: Props) {
-  const { initialAvatarUrl, initialFullName } = await getHeaderProfile();
+  const { initialIsAuthenticated, initialUserId, initialAvatarUrl, initialFullName } = await getHeaderProfile();
   const { conversationId } = await params;
 
   const supabase = await createClient();
@@ -54,7 +54,12 @@ export default async function ConversationPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <MarketplaceHeader initialAvatarUrl={initialAvatarUrl} initialFullName={initialFullName} />
+      <MarketplaceHeader
+        initialIsAuthenticated={initialIsAuthenticated}
+        initialUserId={initialUserId}
+        initialAvatarUrl={initialAvatarUrl}
+        initialFullName={initialFullName}
+      />
 
       <main className="max-w-3xl mx-auto w-full px-4 py-6 flex-1 flex flex-col">
         <ChatView

@@ -10,7 +10,7 @@ import type { CarWithImages } from '@/types/car';
 export const dynamic = 'force-dynamic';
 
 export default async function MyFavoritesPage() {
-  const { initialAvatarUrl, initialFullName } = await getHeaderProfile();
+  const { initialIsAuthenticated, initialUserId, initialAvatarUrl, initialFullName } = await getHeaderProfile();
   const supabase = await createClient();
   const {
     data: { user },
@@ -26,7 +26,12 @@ export default async function MyFavoritesPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <MarketplaceHeader initialAvatarUrl={initialAvatarUrl} initialFullName={initialFullName} />
+      <MarketplaceHeader
+        initialIsAuthenticated={initialIsAuthenticated}
+        initialUserId={initialUserId}
+        initialAvatarUrl={initialAvatarUrl}
+        initialFullName={initialFullName}
+      />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">

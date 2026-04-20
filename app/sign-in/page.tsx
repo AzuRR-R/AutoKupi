@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default async function SignInPage({ searchParams }: Props) {
-  const { initialAvatarUrl, initialFullName } = await getHeaderProfile();
+  const { initialIsAuthenticated, initialUserId, initialAvatarUrl, initialFullName } = await getHeaderProfile();
   const params = await searchParams;
   const rawRedirect = params.redirect || '/';
   const redirectTo =
@@ -27,7 +27,12 @@ export default async function SignInPage({ searchParams }: Props) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <MarketplaceHeader initialAvatarUrl={initialAvatarUrl} initialFullName={initialFullName} />
+      <MarketplaceHeader
+        initialIsAuthenticated={initialIsAuthenticated}
+        initialUserId={initialUserId}
+        initialAvatarUrl={initialAvatarUrl}
+        initialFullName={initialFullName}
+      />
       
       <div className="flex items-center justify-center px-4 py-12">
         <div className="max-w-md w-full">

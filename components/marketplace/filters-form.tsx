@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useCallback, useState, useTransition } from 'react';
 import { CatalogMakeModelPicker } from '@/components/catalog/CatalogMakeModelPicker';
 import { FUEL_LABELS, TRANSMISSION_LABELS } from '@/types/database';
 import type { CarFuel, CarTransmission } from '@/types/database';
@@ -98,6 +98,21 @@ export function FiltersForm() {
   const selectCls =
     'w-full px-3 py-2.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm bg-white disabled:opacity-50';
 
+  const handleMakeChange = useCallback((name: string) => {
+    setMake(name);
+    setSelectedModels([]);
+  }, []);
+
+  const handleModelsChange = useCallback(
+    (models: { name: string }[]) => {
+      setSelectedModels(models.map((m) => m.name));
+    },
+    [],
+  );
+
+  const noopModelChange = useCallback(() => {}, []);
+  const noopVariantChange = useCallback(() => {}, []);
+
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
@@ -108,15 +123,10 @@ export function FiltersForm() {
         modelValue=""
         modelValues={selectedModels}
         variantValue=""
-        onMakeChange={(name) => {
-          setMake(name);
-          setSelectedModels([]);
-        }}
-        onModelChange={() => {}}
-        onModelsChange={(models) => {
-          setSelectedModels(models.map((m) => m.name));
-        }}
-        onVariantChange={() => {}}
+        onMakeChange={handleMakeChange}
+        onModelChange={noopModelChange}
+        onModelsChange={handleModelsChange}
+        onVariantChange={noopVariantChange}
         showVariants={false}
         multiModel={true}
         disabled={isPending}

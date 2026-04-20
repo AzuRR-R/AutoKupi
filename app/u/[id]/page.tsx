@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SellerPublicPage({ params }: Props) {
-  const { initialAvatarUrl, initialFullName } = await getHeaderProfile();
+  const { initialIsAuthenticated, initialUserId, initialAvatarUrl, initialFullName } = await getHeaderProfile();
   const { id } = await params;
   const supabase = await createClient();
 
@@ -72,7 +72,12 @@ export default async function SellerPublicPage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <MarketplaceHeader initialAvatarUrl={initialAvatarUrl} initialFullName={initialFullName} />
+      <MarketplaceHeader
+        initialIsAuthenticated={initialIsAuthenticated}
+        initialUserId={initialUserId}
+        initialAvatarUrl={initialAvatarUrl}
+        initialFullName={initialFullName}
+      />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         <SellerHeader
           profile={profile ? { ...profile, id } : null}

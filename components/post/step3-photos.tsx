@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Cropper, { type Area } from 'react-easy-crop';
 import { Upload, X } from 'lucide-react';
+import heic2any from 'heic2any';
 import { getCroppedImageBlob } from '@/lib/utils/image-crop';
 
 interface Step3Data {
@@ -21,6 +22,42 @@ interface Step3Props {
 const MAX_IMAGES = 8;
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const LISTING_CARD_ASPECT_RATIO = 4 / 3;
+
+const isHeicLikeFile = (file: File): boolean => {
+  const name = file.name.toLowerCase();
+  return (
+    file.type === 'image/heic' ||
+    file.type === 'image/heif' ||
+    name.endsWith('.heic') ||
+    name.endsWith('.heif')
+  );
+};
+
+const isSupportedImageFile = (file: File): boolean => {
+  const name = file.name.toLowerCase();
+  const hasHeicExt = name.endsWith('.heic') || name.endsWith('.heif');
+  // some browsers may provide empty MIME for HEIC/HEIF
+  return file.type.startsWith('image/') || (file.type === '' && hasHeicExt) || hasHeicExt;
+};
+
+const convertHeicToJpeg = async (file: File): Promise<File> => {
+  const converted = await heic2any({
+    blob: file,
+    toType: 'image/jpeg',
+    quality: 0.9,
+  });
+
+  const blob = Array.isArray(converted) ? converted[0] : converted;
+
+  return new File(
+    [blob as BlobPart],
+    file.name.replace(/\.heic$/i, '.jpg').replace(/\.heif$/i, '.jpg'),
+    {
+      type: 'image/jpeg',
+      lastModified: Date.now(),
+    },
+  );
+};
 
 export function Step3Photos({
   data,
@@ -86,11 +123,11 @@ export function Step3Photos({
     }
   };
 
-  const beginCroppingQueue = (files: FileList | null) => {
+  const beginCroppingQueue = async (files: FileList | null) => {
     if (!files) return;
 
     const validImages = Array.from(files).filter((file) => {
-      if (!file.type.startsWith('image/')) return false;
+      if (!isSupportedImageFile(file)) return false;
       if (file.size > MAX_FILE_SIZE) return false;
       return true;
     });
@@ -103,10 +140,24 @@ export function Step3Photos({
 
     if (validImages.length === 0) return;
 
-    setFileQueue(validImages);
-    setQueueIndex(0);
-    setShowCropModal(true);
-    setErrors({});
+    try {
+      const processedFiles = await Promise.all(
+        validImages.map(async (file) => {
+          if (isHeicLikeFile(file)) {
+            return await convertHeicToJpeg(file);
+          }
+          return file;
+        }),
+      );
+
+      setFileQueue(processedFiles);
+      setQueueIndex(0);
+      setShowCropModal(true);
+      setErrors({});
+    } catch (error) {
+      console.error('[Step3Photos] HEIC conversion failed:', error);
+      setErrors({ images: 'HEIC/HEIF slika nije mogla biti konvertovana. Pokušajte ponovo.' });
+    }
   };
 
   const handleDrop = (e: React.DragEvent) => {
@@ -220,7 +271,7 @@ export function Step3Photos({
           type="file"
           id="file-upload"
           multiple
-          accept="image/*"
+          accept="image/*,.heic,.heif"
           onChange={(e) => beginCroppingQueue(e.target.files)}
           className="hidden"
           disabled={data.images.length >= MAX_IMAGES}

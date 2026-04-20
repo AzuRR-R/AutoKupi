@@ -9,6 +9,7 @@ import { Step2Description } from '@/components/post/step2-description';
 import { Step3Photos } from '@/components/post/step3-photos';
 import { Step4Review } from '@/components/post/step4-review';
 import { PhoneVerifyModal } from '@/components/post/phone-verify-modal';
+import { VinInput } from '@/components/post/vin-input';
 import { createUserCar, uploadUserCarImages } from '@/app/actions/user-cars';
 import { publishUserCar } from '@/app/actions/publish';
 import type { CarFuel, CarTransmission } from '@/types/database';
@@ -62,6 +63,7 @@ export default function PostPage() {
   const [isPublishing, setIsPublishing] = useState(false);
   const [showPhoneModal, setShowPhoneModal] = useState(false);
   const pendingCarIdRef = useRef<string | null>(null);
+  const [entryMode, setEntryMode] = useState<'vin' | 'manual' | null>(null);
   const [data, setData] = useState<ListingData>(DEFAULT_DATA);
 
   const handleStep1Change = (patch: Partial<Step1Data>) => {
@@ -215,6 +217,21 @@ export default function PostPage() {
     setIsPublishing(false);
   };
 
+  const isFormValidForPreview = () => {
+    if (!data.make_id && !data.make) return false;
+    if (!data.model && !data.variant) return false;
+    if (!data.year) return false;
+    if (data.price === '' || data.price === null || Number(data.price) < 0) return false;
+    if (!data.city) return false;
+    if (!data.title || data.title.trim().length < 3) return false;
+    if (!data.contact_name) return false;
+    const phone = data.contact_phone?.trim() ?? '';
+    if (phone.length < 5) return false;
+    if (!data.description || data.description.trim().length < 30) return false;
+    if (!data.images || data.images.length === 0) return false;
+    return true;
+  };
+
   const handlePreview = () => {
     if (!validateBeforePreview()) return;
     setMode('preview');
@@ -232,66 +249,112 @@ export default function PostPage() {
       {mode === 'edit' && (
         <div className="min-h-screen bg-gray-50">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:py-8 md:pb-8 space-y-6">
-            <div className="rounded-xl border border-gray-200 bg-white p-5 md:p-6">
-              <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Kreiraj oglas</h1>
-              <p className="text-gray-600 mt-2">
-                Popunite detalje i pregledajte oglas prije objave.
-              </p>
-            </div>
+            {entryMode === null ? (
+              <div className="min-h-[calc(100vh-10rem)] flex items-center justify-center">
+                <div className="w-full max-w-lg mx-auto space-y-4">
+                  <Link
+                    href="/"
+                    className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 transition-colors"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                    Nazad na početnu
+                  </Link>
+                  <section className="w-full">
+                    <VinInput
+                      variant="hero"
+                      onDecoded={(patch) => setData((prev) => ({ ...prev, ...patch }))}
+                      onDecodeSuccess={() => setEntryMode('vin')}
+                      onManualEntry={() => setEntryMode('manual')}
+                    />
+                  </section>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-600">
+                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 12l1.5-4.5A2 2 0 016.4 6h11.2a2 2 0 011.9 1.5L21 12m-1 0v5a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H5a1 1 0 01-1-1v-5m0 0h17M7 12h.01M17 12h.01" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">Kreiraj oglas</h1>
+                      <p className="text-gray-600 mt-1">
+                        Popunite podatke o vašem vozilu
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+                  <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
+                    Fotografije
+                  </h2>
+                  <p className="text-sm text-gray-600 mb-4">Dodajte kvalitetne fotografije vozila.</p>
+                  <Step3Photos
+                    data={{ images: data.images, coverImageIndex: data.coverImageIndex }}
+                    onChange={handleStep3Change}
+                    hideNavigation
+                  />
+                </section>
 
-            <section className="rounded-xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm">
-              <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-3">Fotografije</h2>
-              <p className="text-sm text-gray-600 mb-4">Dodajte kvalitetne fotografije vozila.</p>
-              <Step3Photos
-                data={{ images: data.images, coverImageIndex: data.coverImageIndex }}
-                onChange={handleStep3Change}
-                hideNavigation
-              />
-            </section>
+                <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+                  <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
+                    Osnovni podaci
+                  </h2>
+                  <Step1BasicInfo
+                    data={data}
+                    onChange={handleStep1Change}
+                    hideNavigation
+                  />
+                </section>
 
-            <section className="rounded-xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm">
-              <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4">Osnovni podaci</h2>
-              <Step1BasicInfo
-                data={data}
-                onChange={handleStep1Change}
-                hideNavigation
-              />
-            </section>
-
-            <section className="rounded-xl border border-gray-200 bg-white p-4 md:p-6 shadow-sm">
-              <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4">Opis</h2>
-              <Step2Description
-                data={{ description: data.description }}
-                onChange={handleStep2Change}
-                hideNavigation
-              />
-            </section>
+                <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+                  <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
+                    Opis
+                  </h2>
+                  <Step2Description
+                    data={{ description: data.description }}
+                    onChange={handleStep2Change}
+                    hideNavigation
+                  />
+                </section>
+              </>
+            )}
           </div>
 
-          <div className="sticky bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur">
-            <div
-              className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex items-center justify-between"
-              style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
-            >
-              <Link
-                href="/"
-                className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+          {entryMode !== null && (
+            <div className="sticky bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur">
+              <div
+                className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex items-center justify-between"
+                style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                Nazad
-              </Link>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+                >
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                  </svg>
+                  Nazad
+                </Link>
 
-              <button
-                type="button"
-                onClick={handlePreview}
-                className="inline-flex items-center justify-center px-6 md:px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold transition-colors"
-              >
-                Pregled oglasa
-              </button>
+                <button
+                  type="button"
+                  onClick={handlePreview}
+                  disabled={!isFormValidForPreview()}
+                  className="inline-flex items-center justify-center px-6 md:px-8 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed font-semibold transition-colors"
+                >
+                  Pregled oglasa
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       )}
 

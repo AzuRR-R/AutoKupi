@@ -218,11 +218,15 @@ export function CatalogMakeModelPicker({
   // ── Sync selectedGroups when modelValues or groups list changes ────────────
   useEffect(() => {
     if (!multiModel) {
-      setSelectedGroups([]);
+      setSelectedGroups((prev) => (prev.length === 0 ? prev : []));
       return;
     }
     const picked = groups.filter((g) => modelValues.includes(g.name));
-    setSelectedGroups(picked);
+    setSelectedGroups((prev) => {
+      const prevIds = prev.map((g) => g.id).join(',');
+      const nextIds = picked.map((g) => g.id).join(',');
+      return prevIds === nextIds ? prev : picked;
+    });
   }, [multiModel, modelValues, groups]);
 
   // ── Sync selectedVariant when variantValue or variants list changes ────────
@@ -730,7 +734,7 @@ export function CatalogMakeModelPicker({
         <div
           role="listbox"
           aria-labelledby={`${uid}-trigger`}
-          className="absolute z-50 mt-1 w-full min-w-[260px] bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden"
+          className="absolute top-full left-0 right-0 z-50 mt-1 w-full max-w-full bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden"
         >
           {/* ── Panel header: title + back button ──────────────────────────── */}
           <div className="flex items-center gap-2 px-3 py-2.5 border-b border-gray-100 bg-gray-50 min-h-[40px]">

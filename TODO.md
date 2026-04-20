@@ -1,8 +1,19 @@
-- [x] Verify `.gitignore` includes `.env.local`, `node_modules`, `.next`
-- [x] Update `app/layout.tsx` metadataBase to placeholder production domain and add note
-- [x] Run `git status` to verify repository initialization state
-- [x] List unique env vars used by project for Vercel setup
-- [x] Run `npm run build` and capture any deployment blockers
-- [x] Provide GitHub push commands and deployment report
-- [ ] Fix blocking build errors in targeted files only
-- [ ] Re-run `npm run build` and iterate until green
+# Auth header fix TODO
+
+- [ ] Update `lib/db/header-profile.ts` to include `initialIsAuthenticated` and `initialUserId`.
+- [ ] Update `components/marketplace/header.tsx`:
+  - [ ] Add new props `initialIsAuthenticated` and `initialUserId`.
+  - [ ] Initialize auth state from server props.
+  - [ ] Remove initial `supabase.auth.getSession()` bootstrap usage.
+  - [ ] Keep `onAuthStateChange` for runtime transitions.
+- [ ] Update all pages rendering `MarketplaceHeader` to pass new auth props along with avatar props:
+  - [ ] `app/page.tsx`
+  - [ ] `app/messages/page.tsx`
+  - [ ] `app/messages/[conversationId]/page.tsx`
+  - [ ] `app/sign-in/page.tsx`
+  - [ ] `app/sign-up/page.tsx`
+  - [ ] `app/u/[id]/page.tsx`
+  - [ ] `app/cars/[slug]/page.tsx`
+  - [ ] `app/my/favorites/page.tsx`
+- [ ] Run `npx tsc --noEmit`.
+- [ ] Report TypeScript result.

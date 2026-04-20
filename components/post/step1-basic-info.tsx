@@ -1,9 +1,8 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { LivePreviewCard } from './live-preview-card';
 import { CatalogMakeModelPicker } from '@/components/catalog/CatalogMakeModelPicker';
-import { VinInput } from '@/components/post/vin-input';
 import { FUEL_LABELS, TRANSMISSION_LABELS } from '@/types/database';
 import type { CarFuel, CarTransmission } from '@/types/database';
 
@@ -252,22 +251,44 @@ export function Step1BasicInfo({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isYearDropdownOpen]);
 
-  const handleVinDecoded = (patch: Partial<Step1Data>) => {
-    onChange(patch);
 
-    const patchKeys = Object.keys(patch);
-    if (patchKeys.length === 0) return;
-
-    setErrors((prev) => {
-      const next = { ...prev };
-      patchKeys.forEach((key) => {
-        if (key in next) {
-          delete next[key];
-        }
+  const handlePickerMakeChange = useCallback(
+    (name: string, _slug: string, id: string) => {
+      onChange({
+        make: name,
+        make_id: id,
+        model: '',
+        model_id: '',
+        variant: '',
+        variant_id: '',
       });
-      return next;
-    });
-  };
+      if (errors.make) setErrors((p) => ({ ...p, make: '' }));
+    },
+    [onChange, errors.make],
+  );
+
+  const handlePickerModelChange = useCallback(
+    (name: string, _slug: string, id: string) => {
+      onChange({
+        model: name,
+        model_id: id,
+        variant: '',
+        variant_id: '',
+      });
+      if (errors.model) setErrors((p) => ({ ...p, model: '' }));
+    },
+    [onChange, errors.model],
+  );
+
+  const handlePickerVariantChange = useCallback(
+    (name: string, _slug: string, id: string) => {
+      onChange({
+        variant: name,
+        variant_id: id,
+      });
+    },
+    [onChange],
+  );
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
@@ -275,8 +296,6 @@ export function Step1BasicInfo({
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* ── Form — 2 columns ─────────────────────────────────────────────── */}
       <div className="lg:col-span-2 space-y-6">
-        <VinInput onDecoded={handleVinDecoded} />
-
         {/* ── Section: Vozilo ──────────────────────────────────────────────── */}
         <div>
           <h2 className="text-xl font-semibold mb-4">Osnovni podaci</h2>
@@ -288,35 +307,9 @@ export function Step1BasicInfo({
                 makeValue={data.make}
                 modelValue={data.model}
                 variantValue={data.variant}
-                onMakeChange={(name, _slug, id) => {
-                  // Reset model + variant when make changes
-                  onChange({
-                    make: name,
-                    make_id: id,
-                    model: '',
-                    model_id: '',
-                    variant: '',
-                    variant_id: '',
-                  });
-                  if (errors.make) setErrors((p) => ({ ...p, make: '' }));
-                }}
-                onModelChange={(name, _slug, id) => {
-                  // Reset variant when model changes
-                  onChange({
-                    model: name,
-                    model_id: id,
-                    variant: '',
-                    variant_id: '',
-                  });
-                  if (errors.model) setErrors((p) => ({ ...p, model: '' }));
-                }}
-                onVariantChange={(name, _slug, id) => {
-                  // Store variant separately — does NOT overwrite model
-                  onChange({
-                    variant: name,
-                    variant_id: id,
-                  });
-                }}
+                onMakeChange={handlePickerMakeChange}
+                onModelChange={handlePickerModelChange}
+                onVariantChange={handlePickerVariantChange}
                 showVariants={false}
                 makeError={errors.make}
               />

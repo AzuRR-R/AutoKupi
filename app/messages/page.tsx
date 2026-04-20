@@ -7,7 +7,7 @@ import { getHeaderProfile } from '@/lib/db/header-profile';
 import { formatRelativeTime } from '@/lib/utils/time';
 
 export default async function MessagesPage() {
-  const { initialAvatarUrl, initialFullName } = await getHeaderProfile();
+  const { initialIsAuthenticated, initialUserId, initialAvatarUrl, initialFullName } = await getHeaderProfile();
   const supabase = await createClient();
   const {
     data: { user },
@@ -22,7 +22,12 @@ export default async function MessagesPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <MarketplaceHeader initialAvatarUrl={initialAvatarUrl} initialFullName={initialFullName} />
+      <MarketplaceHeader
+        initialIsAuthenticated={initialIsAuthenticated}
+        initialUserId={initialUserId}
+        initialAvatarUrl={initialAvatarUrl}
+        initialFullName={initialFullName}
+      />
 
       <main className="max-w-3xl mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-gray-900 mb-6">Poruke</h1>
