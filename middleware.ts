@@ -9,9 +9,17 @@ type CookieToSet = {
 };
 
 export async function middleware(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({
-    request,
-  });
+  const noStoreValue = 'no-store, no-cache, must-revalidate';
+  const setNoStoreHeaders = (response: NextResponse) => {
+    response.headers.set('Cache-Control', noStoreValue);
+    return response;
+  };
+
+  let supabaseResponse = setNoStoreHeaders(
+    NextResponse.next({
+      request,
+    })
+  );
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -23,9 +31,11 @@ export async function middleware(request: NextRequest) {
         },
         setAll(cookiesToSet: CookieToSet[]) {
           cookiesToSet.forEach(({ name, value }: CookieToSet) => request.cookies.set(name, value));
-          supabaseResponse = NextResponse.next({
-            request,
-          });
+          supabaseResponse = setNoStoreHeaders(
+            NextResponse.next({
+              request,
+            })
+          );
           cookiesToSet.forEach(({ name, value, options }: CookieToSet) =>
             supabaseResponse.cookies.set(name, value, options)
           );
@@ -45,7 +55,7 @@ export async function middleware(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = '/sign-in';
       url.searchParams.set('redirect', request.nextUrl.pathname);
-      return NextResponse.redirect(url);
+      return setNoStoreHeaders(NextResponse.redirect(url));
     }
   }
 
@@ -59,7 +69,7 @@ export async function middleware(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = '/sign-in';
       url.searchParams.set('redirect', request.nextUrl.pathname);
-      return NextResponse.redirect(url);
+      return setNoStoreHeaders(NextResponse.redirect(url));
     }
   }
 
@@ -67,7 +77,7 @@ export async function middleware(request: NextRequest) {
   if (request.nextUrl.pathname === '/login' && user) {
     const url = request.nextUrl.clone();
     url.pathname = '/admin';
-    return NextResponse.redirect(url);
+    return setNoStoreHeaders(NextResponse.redirect(url));
   }
 
   // Redirect authenticated users away from sign-in/sign-up
@@ -84,17 +94,17 @@ export async function middleware(request: NextRequest) {
       url.pathname = '/';
       url.search = '';
     }
-    return NextResponse.redirect(url);
+    return setNoStoreHeaders(NextResponse.redirect(url));
   }
 
   // Redirect to admin if already logged in and trying to access setup
   if (request.nextUrl.pathname === '/setup' && user) {
     const url = request.nextUrl.clone();
     url.pathname = '/admin';
-    return NextResponse.redirect(url);
+    return setNoStoreHeaders(NextResponse.redirect(url));
   }
 
-  return supabaseResponse;
+  return setNoStoreHeaders(supabaseResponse);
 }
 
 export const config = {

@@ -12,6 +12,8 @@ if (process.env.NODE_ENV !== 'production') {
   }
 }
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: {
     default: 'AutoPost — Auto marketplace BiH',
@@ -29,6 +31,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bs">
+      <head>
+        <meta httpEquiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+        <meta httpEquiv="Pragma" content="no-cache" />
+        <meta httpEquiv="Expires" content="0" />
+      </head>
       <body className="antialiased">
         {children}
       </body>
