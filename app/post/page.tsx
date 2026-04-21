@@ -64,6 +64,7 @@ export default function PostPage() {
   const [showPhoneModal, setShowPhoneModal] = useState(false);
   const pendingCarIdRef = useRef<string | null>(null);
   const [entryMode, setEntryMode] = useState<'vin' | 'manual' | null>(null);
+  const [photosReady, setPhotosReady] = useState(false);
   const [data, setData] = useState<ListingData>(DEFAULT_DATA);
 
   const handleStep1Change = (patch: Partial<Step1Data>) => {
@@ -74,8 +75,13 @@ export default function PostPage() {
     setData((prev) => ({ ...prev, ...step2Data }));
   };
 
-  const handleStep3Change = (step3Data: Partial<ListingData>) => {
-    setData((prev) => ({ ...prev, ...step3Data }));
+  const handleStep3Change = (step3: { images: File[]; coverImageIndex: number }) => {
+    setData((prev) => ({ ...prev, ...step3 }));
+    if (step3.images.length > 0) {
+      setPhotosReady(true);
+    } else {
+      setPhotosReady(false);
+    }
   };
 
   const validateBeforePreview = () => {
@@ -299,36 +305,45 @@ export default function PostPage() {
                     onChange={handleStep3Change}
                     hideNavigation
                   />
+                  {!photosReady && (
+                    <p className="text-center text-sm text-gray-500 mt-2">
+                      Dodajte barem jednu fotografiju da nastavite
+                    </p>
+                  )}
                 </section>
 
-                <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
-                  <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
-                    Osnovni podaci
-                  </h2>
-                  <Step1BasicInfo
-                    data={data}
-                    onChange={handleStep1Change}
-                    hideNavigation
-                  />
-                </section>
+                {photosReady && (
+                  <>
+                    <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+                      <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
+                        Osnovni podaci
+                      </h2>
+                      <Step1BasicInfo
+                        data={data}
+                        onChange={handleStep1Change}
+                        hideNavigation
+                      />
+                    </section>
 
-                <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
-                  <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                    <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
-                    Opis
-                  </h2>
-                  <Step2Description
-                    data={{ description: data.description }}
-                    onChange={handleStep2Change}
-                    hideNavigation
-                  />
-                </section>
+                    <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+                      <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
+                        Opis
+                      </h2>
+                      <Step2Description
+                        data={{ description: data.description }}
+                        onChange={handleStep2Change}
+                        hideNavigation
+                      />
+                    </section>
+                  </>
+                )}
               </>
             )}
           </div>
 
-          {entryMode !== null && (
+          {entryMode !== null && photosReady && (
             <div className="sticky bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur">
               <div
                 className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex items-center justify-between"
