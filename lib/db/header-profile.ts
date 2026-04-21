@@ -9,11 +9,11 @@ export type HeaderProfile = {
 
 export async function getHeaderProfile(): Promise<HeaderProfile> {
   const supabase = await createClient();
-
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
+  if (!user) {
     return {
       initialIsAuthenticated: false,
       initialUserId: null,

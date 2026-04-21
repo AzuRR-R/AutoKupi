@@ -116,12 +116,12 @@ export function MarketplaceHeader({
 
       hasUnreadMessages().then((value) => {
         if (isMounted) setHasUnread(value);
-      }).catch((err) => { console.error("[HEADER] getSession failed:", err); });
-      touchLastSeen().catch((err) => { console.error("[HEADER] getSession failed:", err); });
+      }).catch(() => {});
+      touchLastSeen().catch(() => {});
     };
 
     syncAuthStateByUserId(initialUserId ?? null)
-      .catch((err) => { console.error('[HEADER] initial auth sync failed:', err); })
+      .catch(() => {})
       .finally(() => {
         clearTimeout(fallbackTimeout);
         if (isMounted) {
