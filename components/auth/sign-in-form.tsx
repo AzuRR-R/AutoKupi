@@ -51,8 +51,7 @@ export function SignInForm({ redirectTo = '/' }: SignInFormProps) {
 
       clearTimeout(fallbackTimeout);
       setLoading(false);
-      router.push(safeRedirect);
-      router.refresh();
+      window.location.href = safeRedirect;
     } catch (err) {
       setError('Došlo je do greške. Molimo pokušajte ponovo.');
       console.error('Login error:', err);
