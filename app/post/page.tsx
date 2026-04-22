@@ -12,7 +12,6 @@ import { PhoneVerifyModal } from '@/components/post/phone-verify-modal';
 import { VinInput } from '@/components/post/vin-input';
 import { createUserCar, uploadUserCarImages } from '@/app/actions/user-cars';
 import { publishUserCar } from '@/app/actions/publish';
-import type { CarFuel, CarTransmission } from '@/types/database';
 
 interface ListingData extends Step1Data {
   description: string;
@@ -59,13 +58,57 @@ const DEFAULT_DATA: ListingData = {
 
 export default function PostPage() {
   const router = useRouter();
-  const [mode, setMode] = useState<'edit' | 'preview'>('edit');
+  const [currentStep, setCurrentStep] = useState(0);
   const [isPublishing, setIsPublishing] = useState(false);
   const [showPhoneModal, setShowPhoneModal] = useState(false);
   const pendingCarIdRef = useRef<string | null>(null);
   const [entryMode, setEntryMode] = useState<'vin' | 'manual' | null>(null);
-  const [photosReady, setPhotosReady] = useState(false);
   const [data, setData] = useState<ListingData>(DEFAULT_DATA);
+
+  const steps = [
+    {
+      name: 'VIN/Ručno',
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7h3a2 2 0 012 2v3m0 0l-3-3m3 3l-3 3M4 12a4 4 0 014-4h3" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Fotografije',
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7h4l2-2h6l2 2h4v10a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+          <circle cx="12" cy="13" r="3" strokeWidth={2} />
+        </svg>
+      ),
+    },
+    {
+      name: 'Podaci',
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5h6M9 9h6M5 5h.01M5 9h.01M7 17h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Opis',
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5h2m-7 14h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2zm3-4l6-6 2 2-6 6H9v-2z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Pregled',
+      icon: (
+        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+          <circle cx="12" cy="12" r="3" strokeWidth={2} />
+        </svg>
+      ),
+    },
+  ];
 
   const handleStep1Change = (patch: Partial<Step1Data>) => {
     setData((prev) => ({ ...prev, ...patch }));
@@ -77,11 +120,6 @@ export default function PostPage() {
 
   const handleStep3Change = (step3: { images: File[]; coverImageIndex: number }) => {
     setData((prev) => ({ ...prev, ...step3 }));
-    if (step3.images.length > 0) {
-      setPhotosReady(true);
-    } else {
-      setPhotosReady(false);
-    }
   };
 
   const validateBeforePreview = () => {
@@ -164,7 +202,6 @@ export default function PostPage() {
         engine_cc: data.engine_cc ? Number(data.engine_cc) : null,
         power_kw: data.power_kw ? Number(data.power_kw) : null,
         doors: data.doors ? Number(data.doors) : null,
-
         drivetrain: data.drivetrain || null,
         gear_count: data.gear_count || null,
         door_count: data.door_count || null,
@@ -238,26 +275,112 @@ export default function PostPage() {
     return true;
   };
 
-  const handlePreview = () => {
-    if (!validateBeforePreview()) return;
-    setMode('preview');
+  const isStepValid = (step: number) => {
+    if (step === 0) return entryMode !== null;
+    if (step === 1) return data.images.length > 0;
+
+    if (step === 2) {
+      if (!data.make_id && !data.make) return false;
+      if (!data.model && !data.variant) return false;
+      if (!data.year) return false;
+      if (data.price === '' || data.price === null || Number(data.price) < 0) return false;
+      if (!data.city) return false;
+      if (!data.title || data.title.trim().length < 3) return false;
+      if (!data.contact_name) return false;
+      const phone = data.contact_phone?.trim() ?? '';
+      if (phone.length < 5) return false;
+      return true;
+    }
+
+    if (step === 3) {
+      return Boolean(data.description && data.description.trim().length >= 30);
+    }
+
+    if (step === 4) {
+      return isFormValidForPreview();
+    }
+
+    return false;
   };
+
+  const handleNext = async () => {
+    if (!isStepValid(currentStep)) return;
+
+    if (currentStep === 4) {
+      if (!validateBeforePreview()) return;
+      await handlePublish();
+      return;
+    }
+
+    setCurrentStep((prev) => Math.min(prev + 1, 4));
+  };
+
+  const handleBack = () => {
+    setCurrentStep((prev) => Math.max(prev - 1, 0));
+  };
+
+  const CheckIcon = () => (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+    </svg>
+  );
 
   return (
     <>
-      {showPhoneModal && (
-        <PhoneVerifyModal
-          onVerified={handlePhoneVerified}
-          onClose={handleModalClose}
-        />
-      )}
+      {showPhoneModal && <PhoneVerifyModal onVerified={handlePhoneVerified} onClose={handleModalClose} />}
 
-      {mode === 'edit' && (
-        <div className="min-h-screen bg-gray-50">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:py-8 md:pb-8 space-y-6">
-            {entryMode === null ? (
-              <div className="min-h-[calc(100vh-10rem)] flex items-center justify-center">
-                <div className="w-full max-w-lg mx-auto space-y-4">
+      <div className="min-h-screen bg-gray-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 space-y-6">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-600">
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 12l1.5-4.5A2 2 0 016.4 6h11.2a2 2 0 011.9 1.5L21 12m-1 0v5a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H5a1 1 0 01-1-1v-5m0 0h17M7 12h.01M17 12h.01" />
+                </svg>
+              </div>
+              <div>
+                <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">Kreiraj oglas</h1>
+                <p className="text-gray-600 mt-1">Popunite podatke o vašem vozilu</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between max-w-2xl mx-auto mb-8 px-2">
+            {steps.map((step, i) => (
+              <div key={i} className="flex flex-col items-center relative flex-1">
+                {i > 0 && (
+                  <div
+                    className={`absolute top-5 -left-1/2 w-full h-0.5 ${
+                      i <= currentStep ? 'bg-teal-500' : 'bg-gray-200'
+                    }`}
+                  />
+                )}
+                <div
+                  className={`w-10 h-10 rounded-full flex items-center justify-center relative z-10 ${
+                    i < currentStep
+                      ? 'bg-teal-500 text-white'
+                      : i === currentStep
+                      ? 'bg-teal-500 text-white ring-4 ring-teal-100'
+                      : 'bg-gray-100 text-gray-400 border-2 border-gray-200'
+                  }`}
+                >
+                  {i < currentStep ? <CheckIcon /> : step.icon}
+                </div>
+                <span
+                  className={`text-xs mt-1.5 font-medium text-center ${
+                    i <= currentStep ? 'text-teal-700' : 'text-gray-400'
+                  }`}
+                >
+                  {step.name}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="max-w-3xl mx-auto">
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+              {currentStep === 0 && (
+                <div className="space-y-4">
                   <Link
                     href="/"
                     className="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 transition-colors"
@@ -267,134 +390,84 @@ export default function PostPage() {
                     </svg>
                     Nazad na početnu
                   </Link>
-                  <section className="w-full">
-                    <VinInput
-                      variant="hero"
-                      onDecoded={(patch) => setData((prev) => ({ ...prev, ...patch }))}
-                      onDecodeSuccess={() => setEntryMode('vin')}
-                      onManualEntry={() => setEntryMode('manual')}
-                    />
-                  </section>
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-600">
-                      <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 12l1.5-4.5A2 2 0 016.4 6h11.2a2 2 0 011.9 1.5L21 12m-1 0v5a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H7v1a1 1 0 01-1 1H5a1 1 0 01-1-1v-5m0 0h17M7 12h.01M17 12h.01" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900">Kreiraj oglas</h1>
-                      <p className="text-gray-600 mt-1">
-                        Popunite podatke o vašem vozilu
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
-                  <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                    <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
-                    Fotografije
-                  </h2>
-                  <p className="text-sm text-gray-600 mb-4">Dodajte kvalitetne fotografije vozila.</p>
-                  <Step3Photos
-                    data={{ images: data.images, coverImageIndex: data.coverImageIndex }}
-                    onChange={handleStep3Change}
-                    hideNavigation
+                  <VinInput
+                    variant="hero"
+                    onDecoded={(patch) => {
+                      setData((prev) => ({ ...prev, ...patch }));
+                    }}
+                    onDecodeSuccess={() => {
+                      setEntryMode('vin');
+                      setCurrentStep(1);
+                    }}
+                    onManualEntry={() => {
+                      setEntryMode('manual');
+                      setCurrentStep(1);
+                    }}
                   />
-                  {!photosReady && (
-                    <p className="text-center text-sm text-gray-500 mt-2">
-                      Dodajte barem jednu fotografiju da nastavite
-                    </p>
-                  )}
-                </section>
+                </div>
+              )}
 
-                {photosReady && (
-                  <>
-                    <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
-                      <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
-                        Osnovni podaci
-                      </h2>
-                      <Step1BasicInfo
-                        data={data}
-                        onChange={handleStep1Change}
-                        hideNavigation
-                      />
-                    </section>
+              {currentStep === 1 && (
+                <Step3Photos
+                  data={{ images: data.images, coverImageIndex: data.coverImageIndex }}
+                  onChange={handleStep3Change}
+                  hideNavigation
+                />
+              )}
 
-                    <section className="rounded-2xl border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
-                      <h2 className="text-lg md:text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
-                        <span className="inline-block h-2 w-2 rounded-full bg-teal-500" />
-                        Opis
-                      </h2>
-                      <Step2Description
-                        data={{ description: data.description }}
-                        onChange={handleStep2Change}
-                        hideNavigation
-                      />
-                    </section>
-                  </>
+              {currentStep === 2 && <Step1BasicInfo data={data} onChange={handleStep1Change} hideNavigation />}
+
+              {currentStep === 3 && (
+                <Step2Description data={{ description: data.description }} onChange={handleStep2Change} hideNavigation />
+              )}
+
+              {currentStep === 4 && (
+                <Step4Review
+                  data={{
+                    make: data.make,
+                    model: data.variant || data.model,
+                    year: Number(data.year),
+                    price: Number(data.price),
+                    city: data.city,
+                    mileage: data.mileage ? Number(data.mileage) : undefined,
+                    title: data.title,
+                    contact_name: data.contact_name,
+                    contact_phone: data.contact_phone,
+                    description: data.description,
+                    images: data.images,
+                  }}
+                  onPublish={handlePublish}
+                  onBack={handleBack}
+                  isPublishing={isPublishing}
+                />
+              )}
+
+              <div className="flex justify-between mt-6">
+                {currentStep > 0 ? (
+                  <button
+                    type="button"
+                    onClick={handleBack}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-800 border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
+                  >
+                    ← Nazad
+                  </button>
+                ) : (
+                  <div />
                 )}
-              </>
-            )}
-          </div>
-
-          {entryMode !== null && photosReady && (
-            <div className="sticky bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur">
-              <div
-                className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 md:py-4 flex items-center justify-between"
-                style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
-              >
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 transition-colors"
-                >
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                  </svg>
-                  Nazad
-                </Link>
 
                 <button
                   type="button"
-                  onClick={handlePreview}
-                  disabled={!isFormValidForPreview()}
-                  className="inline-flex items-center justify-center px-6 md:px-8 py-3 bg-teal-600 text-white rounded-lg hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed font-semibold transition-colors"
+                  onClick={handleNext}
+                  disabled={!isStepValid(currentStep) || isPublishing}
+                  className="ml-auto inline-flex items-center gap-2 px-6 py-3 bg-teal-600 text-white rounded-xl hover:bg-teal-700 disabled:opacity-50 disabled:cursor-not-allowed font-semibold transition-colors"
                 >
-                  Pregled oglasa
+                  {currentStep === 4 ? 'Objavi oglas' : 'Dalje →'}
                 </button>
               </div>
             </div>
-          )}
+          </div>
         </div>
-      )}
-
-      {mode === 'preview' && (
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Step4Review
-            data={{
-              make: data.make,
-              model: data.variant || data.model,
-              year: Number(data.year),
-              price: Number(data.price),
-              city: data.city,
-              mileage: data.mileage ? Number(data.mileage) : undefined,
-              title: data.title,
-              contact_name: data.contact_name,
-              contact_phone: data.contact_phone,
-              description: data.description,
-              images: data.images,
-            }}
-            onPublish={handlePublish}
-            onBack={() => setMode('edit')}
-            isPublishing={isPublishing}
-          />
-        </div>
-      )}
+      </div>
     </>
   );
 }

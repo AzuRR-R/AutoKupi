@@ -206,18 +206,30 @@ export function MarketplaceHeader({
   };
 
   const handleLogout = async () => {
-    const supabase = createClient();
-    explicitLogoutRef.current = true;
-    await supabase.auth.signOut();
+    try {
+      const supabase = createClient();
+      explicitLogoutRef.current = true;
+      await supabase.auth.signOut();
+    } catch (err) {
+      console.warn('SignOut error (expected):', err);
+    }
+
     setIsAuthenticated(false);
     setCurrentUserId(null);
     currentUserIdRef.current = null;
     setHasUnread(false);
-    setAvatarUrl(initialAvatarUrl);
-    setFullName(initialFullName);
+    setAvatarUrl(null);
+    setFullName(null);
     closeMobileMenu();
-    router.push('/');
-    router.refresh();
+
+    document.cookie.split(';').forEach((c) => {
+      const name = c.trim().split('=')[0];
+      if (name.startsWith('sb-')) {
+        document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;`;
+      }
+    });
+
+    window.location.href = '/';
   };
 
   const getMobileItemClassName = (href: string) =>
